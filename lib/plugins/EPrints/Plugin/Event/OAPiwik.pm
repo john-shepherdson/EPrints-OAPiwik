@@ -22,7 +22,7 @@ sub _archive_id
 
 sub log
 {
-	my( $self, $access, $request_url, $token) = @_;
+	my( $self, $access, $request_url ) = @_;
 
 	my $repo = $self->{session};
 	#my $eprint=$repo->dataset( EPrints::DataObj::EPrint->get_dataset_id )->dataobj($access->value( "referent_id" ));
