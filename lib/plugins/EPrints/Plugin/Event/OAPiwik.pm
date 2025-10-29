@@ -38,9 +38,6 @@ sub log
 
 	my $piwik_url = URI->new($repo->config( "OAPiwik", "tracker" ));
 
-	my $url_tim = $access->value( "datestamp" );
-	$url_tim =~ s/^(\S+) (\S+)$/$1T$2Z/;
-
 	my $oaipmh = EPrints::OpenArchives::to_oai_identifier(
 		###	EPrints::OpenArchives::archive_id( $repo ),
 			_archive_id( $repo ),
@@ -72,7 +69,6 @@ sub log
 	}
 
 	my %qf_params = (
-		url_tim => $url_tim,
 		cip => $ipanonymized,
 		ua => $access->value( "requester_user_agent" ),
 		idsite => $repo->config( "OAPiwik", "siteID" ),
@@ -82,6 +78,7 @@ sub log
 		rand => $piwik_rand,
 		token_auth => $repo->config( "OAPiwik", "token_auth" ),
 		cvar => $cvar,
+		cdt => $access->value( "datestamp" ),
 	);
 
 	if( $access->is_set( "referring_entity_id" ) )
